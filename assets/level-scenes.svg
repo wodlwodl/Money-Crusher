@@ -31,6 +31,25 @@
     <ellipse cx="776" cy="393" rx="210" ry="13" fill="#644655" opacity=".13"/>
   </symbol>
 
+  <symbol id="scene-mom-wallet-2" viewBox="0 0 1000 460">
+    <path d="M0 0h1000v315H0Z" fill="#f3e7f2"/>
+    <path d="M0 30h1000m0 16H0" stroke="#fff9f3" stroke-width="10"/>
+    <rect x="76" y="52" width="247" height="198" rx="13" fill="#caa0bd" stroke="#8c6481" stroke-width="9"/>
+    <rect x="95" y="70" width="209" height="162" rx="7" fill="#d7eff0" stroke="#fff6e8" stroke-width="7"/>
+    <path d="M199 70v162m-104-81h209" stroke="#fff8eb" stroke-width="9"/>
+    <path d="M0 310h1000v150H0Z" fill="#c8a9a0"/>
+    <path d="M0 322h1000" stroke="#99777b" stroke-width="8"/>
+    <path d="M631 281v105h39v-79m224 0v79h39V281" fill="#966b72" stroke="#624850" stroke-width="7"/>
+    <rect x="602" y="262" width="359" height="31" rx="9" fill="#e1b4a0" stroke="#624850" stroke-width="7"/>
+    <path d="M646 276h272" stroke="#fff0d9" stroke-width="5"/>
+    <path d="M711 102q62-36 125 0m-102 21h59" fill="none" stroke="#c786ad" stroke-width="8" stroke-linecap="round"/>
+    <rect x="725" y="143" width="113" height="93" rx="9" fill="#a87e9f" stroke="#684f69" stroke-width="7"/>
+    <path d="M737 154h89v67h-89z" fill="#f5d6e5"/>
+    <circle cx="782" cy="189" r="20" fill="#eabf70" stroke="#967048" stroke-width="5"/>
+    <path d="M735 244q42-27 90 0" fill="none" stroke="#fff0d9" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="781" cy="393" rx="205" ry="13" fill="#573e56" opacity=".14"/>
+  </symbol>
+
   <symbol id="scene-dad-wallet" viewBox="0 0 1000 460">
     <path d="M0 0h1000v315H0Z" fill="#d7e0e6"/>
     <path d="M0 38h1000" stroke="#f4f4ed" stroke-width="14" opacity=".75"/>
@@ -123,6 +142,42 @@
     <path d="M327 324h346v22H327z" fill="#55d5e8"/>
     <path d="M0 328h302m396 0h302" stroke="#6ed9ee" stroke-width="8"/>
     <ellipse cx="500" cy="377" rx="265" ry="18" fill="#53d5ed" opacity=".18"/>
+  </symbol>
+
+  <symbol id="scene-boss-volcano" viewBox="0 0 1000 460">
+    <defs>
+      <linearGradient id="volcanoSky" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#29233f"/>
+        <stop offset=".55" stop-color="#803b4b"/>
+        <stop offset="1" stop-color="#f27c43"/>
+      </linearGradient>
+      <linearGradient id="volcanoLava" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fff28a"/>
+        <stop offset=".42" stop-color="#ff9c32"/>
+        <stop offset="1" stop-color="#c93035"/>
+      </linearGradient>
+      <radialGradient id="volcanoGlow">
+        <stop stop-color="#ffcf64" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#f05538" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M0 0h1000v460H0Z" fill="url(#volcanoSky)"/>
+    <circle cx="500" cy="259" r="248" fill="url(#volcanoGlow)"/>
+    <circle cx="838" cy="108" r="54" fill="#ffd47a" opacity=".82"/>
+    <path d="M0 267q90-95 180-15t169-5q92-88 184-9 93-78 180-3t168-9q67-59 119-12v246H0Z" fill="#563449"/>
+    <path d="m205 315 112-181 73 66 99-139 109 137 80-67 130 184v145H205Z" fill="#35283a" stroke="#291f34" stroke-width="14" stroke-linejoin="round"/>
+    <path d="m395 202 94-141 103 137-45-27-33 17-28-28-30 30-28-14Z" fill="#f3a05a" opacity=".85"/>
+    <path d="M458 86q-42-43 4-69 27-16 13-38m31 106q-12-47 34-65 30-13 25-43" fill="none" stroke="#a9a0aa" stroke-width="25" stroke-linecap="round" opacity=".33"/>
+    <path d="M0 371q96-61 192-6t190 0q94-70 188-1t187 4q102-56 243 0v92H0Z" fill="#281f31"/>
+    <path d="M512 132q-15 93 9 166 20 64-14 162h106q-36-95-7-161 31-73-20-164Z" fill="url(#volcanoLava)" stroke="#ffb344" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M535 171q-5 75 13 119t-4 129m44-235q25 66 4 113t-9 108" fill="none" stroke="#fff4a1" stroke-width="9" stroke-linecap="round" opacity=".78"/>
+    <path d="M0 419q99-28 196 0t194 0 194 0 195 0 221 0v41H0Z" fill="#1d1b2b"/>
+    <path d="M0 415q96-26 193 0t194 0 193 0 194 0 226 0" fill="none" stroke="#e2533d" stroke-width="8" opacity=".8"/>
+    <path d="m76 376 41-28 42 13 19 39H56Zm810-21 45-31 50 25 19 36H858Z" fill="#48404d" stroke="#252234" stroke-width="8" stroke-linejoin="round"/>
+    <g fill="#ffd36f" opacity=".88">
+      <circle cx="351" cy="244" r="5"/><circle cx="424" cy="279" r="4"/><circle cx="678" cy="256" r="6"/>
+      <circle cx="759" cy="318" r="4"/><circle cx="279" cy="342" r="5"/><circle cx="941" cy="284" r="4"/>
+    </g>
   </symbol>
 
   <symbol id="scene-dragon-egg" viewBox="0 0 1000 460">

@@ -24,6 +24,7 @@
       min-width: 320px;
       margin: 0;
       background: #fff;
+      overflow-y: auto;
     }
     button { font: inherit; }
     .app {
@@ -82,6 +83,7 @@
       height: clamp(168px, 30vh, 350px);
       margin: 0 auto 12px;
       object-fit: contain;
+      filter: saturate(1.12) contrast(1.04) drop-shadow(0 18px 22px rgba(48, 30, 67, .2));
     }
     .button-grid, .level-grid, .tool-grid {
       display: grid;
@@ -263,12 +265,41 @@
       height: 100%;
       overflow: hidden;
       shape-rendering: geometricPrecision;
+      filter: saturate(1.1) contrast(1.035);
     }
     .battle-stage.hit { animation: stage-impact .32s ease-out; }
     .battle-stage.hit .player-body { animation: player-strike .32s ease-out; }
     .battle-stage.hit .swing-arm { animation: arm-bend .32s cubic-bezier(.2, .75, .3, 1); }
     .battle-stage.hit .held-tool { animation: hammer-strike .32s cubic-bezier(.3, 0, .6, 1); }
     .battle-stage.hit .impact-sparks { animation: impact-sparks .32s ease-out; }
+    .boss-arena {
+      display: none;
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      shape-rendering: geometricPrecision;
+    }
+    .boss-mode .boss-arena { display: block; }
+    .boss-mode .battle-character, .boss-mode .target { display: none; }
+    .boss-mode .progress-track { background: #422533; }
+    .boss-mode .stage-health .progress-fill { background: linear-gradient(90deg, #ed334e, #ffae5d); }
+    #game.boss-mode #hitButton, #game.boss-mode #toolHud { display: none; }
+    #bossAttackButton { display: none; }
+    #game.boss-mode #bossAttackButton { display: inline-flex; }
+    .boss-dot { filter: drop-shadow(0 0 11px rgba(255, 49, 45, .8)); }
+    .boss-projectile { filter: drop-shadow(0 0 5px rgba(255, 174, 76, .9)); }
+    .piggy-bank-projectile { filter: drop-shadow(0 0 9px rgba(255, 235, 96, .95)); }
+    .enemy-health-label { fill: #fff; font: 800 10px system-ui, sans-serif; paint-order: stroke; stroke: #291729; stroke-width: 2px; text-anchor: middle; }
+    #hammerHead { transform-box: view-box; transform-origin: 0 0; }
+    #bossPlayer.hammer-swing #hammerHead { animation: boss-hammer-swing .24s cubic-bezier(.2, .75, .3, 1); }
+    @keyframes boss-hammer-swing {
+      0% { transform: rotate(-65deg) scale(.8); }
+      60% { transform: rotate(38deg) scale(1.2); }
+      100% { transform: rotate(0) scale(1); }
+    }
     .battle-character {
       position: absolute;
       z-index: 1;
@@ -278,6 +309,7 @@
       overflow: visible;
       pointer-events: none;
       shape-rendering: geometricPrecision;
+      filter: drop-shadow(0 3px 2px rgba(31, 24, 38, .16));
     }
     .player-body, .swing-arm, .held-tool { transform-box: view-box; }
     .swing-arm { transform-origin: 715px 159px; }
@@ -313,7 +345,9 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 7px 5px rgba(17, 7, 34, .35));
+      filter: saturate(1.12) contrast(1.035)
+        drop-shadow(0 12px 9px rgba(17, 7, 34, .3))
+        drop-shadow(0 2px 2px rgba(17, 7, 34, .22));
       shape-rendering: geometricPrecision;
     }
     .target.is-damaged::after {
@@ -379,22 +413,26 @@
     .tool-icon { font-size: 1.5rem; }
     .shop-note { min-height: 24px; margin-bottom: 0; color: #795b00; }
     .notice { min-height: 22px; margin: 12px 0 0; color: #795b00; font-size: .9rem; }
-    .failure-scene {
-      display: none;
+    .ending-scene {
+      display: block;
       width: min(100%, 1000px);
-      height: clamp(240px, 42vh, 420px);
+      height: clamp(230px, 42vh, 400px);
       margin: 0 auto 12px;
-      object-fit: contain;
+      overflow: hidden;
+      border: 1px solid #e8dfcc;
+      border-radius: 18px;
+      background: #f9f6f1;
+      box-shadow: 0 8px 24px rgba(37, 26, 43, .12);
+      shape-rendering: geometricPrecision;
+      filter: saturate(1.06) contrast(1.025);
     }
-    .win-scene {
-      display: none;
-      width: min(100%, 760px);
-      height: clamp(150px, 25vh, 260px);
-      margin: 0 auto 12px;
-      object-fit: contain;
-    }
-    #result.failed .failure-scene { display: block; }
-    #result.won .win-scene { display: block; }
+    .ending-title { fill: #30243c; font: 900 27px system-ui, sans-serif; letter-spacing: 1px; }
+    .ending-subtitle { fill: #655d69; font: 750 15px system-ui, sans-serif; letter-spacing: 2px; }
+    .ending-winner, .ending-loser, .ending-dragon-eat { display: none; }
+    #endingScene.won .ending-winner { display: block; }
+    #endingScene.failed .ending-loser { display: block; }
+    #endingScene.dragon-loss .ending-loser { display: none; }
+    #endingScene.dragon-loss .ending-dragon-eat { display: block; }
     .hidden { display: none !important; }
     .footer {
       margin-top: auto;
@@ -413,7 +451,7 @@
       .stage-money { right: 2%; width: 38%; top: 7%; }
       .stage-health { gap: 4px; }
       .target { left: 64%; width: clamp(100px, 31vmin, 170px); height: clamp(100px, 31vmin, 170px); }
-      .failure-scene { height: clamp(220px, 40vh, 320px); }
+      .ending-scene { height: clamp(220px, 40vh, 320px); }
     }
     @media (min-width: 700px) {
       .level-grid, .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -453,16 +491,29 @@
         <div class="hud-block">
           <span class="hud-label">Timer</span>
           <strong class="timer-display"><span id="time">30</span><small>s</small></strong>
-          <span class="hud-label">Tool · <span id="equippedTool">Hammer</span></span>
+          <span id="toolHud" class="hud-label">Tool · <span id="equippedTool">Hammer</span></span>
         </div>
         <div class="hud-block">
-          <span class="hud-label">Goal</span>
+          <span id="goalLabel" class="hud-label">Goal</span>
           <strong class="goal-display"><span id="hits">0</span>/<span id="goal">5</span></strong>
         </div>
       </div>
       <div id="battleStage" class="battle-stage" aria-hidden="true">
-        <svg class="battle-stage-art" viewBox="0 0 1000 460" preserveAspectRatio="none">
+        <svg class="battle-stage-art" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="stageLight" cx="70%" cy="20%" r="82%">
+              <stop stop-color="#fff" stop-opacity=".48"/>
+              <stop offset=".58" stop-color="#fff" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#20152c" stop-opacity=".19"/>
+            </radialGradient>
+            <linearGradient id="stageFloorLight" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+            </linearGradient>
+          </defs>
           <use id="sceneArt" href="assets/level-scenes.svg#scene-piggy-bank" x="0" y="0" width="1000" height="460"></use>
+          <path d="M0 0h1000v460H0Z" fill="url(#stageLight)" pointer-events="none"></path>
+          <path d="M0 270h1000v190H0Z" fill="url(#stageFloorLight)" pointer-events="none"></path>
         </svg>
         <svg class="battle-character" viewBox="0 0 1000 460" aria-hidden="true">
           <g class="stick-figure" transform="translate(1240 0) scale(-1 1)">
@@ -540,6 +591,105 @@
             </g>
           </g>
         </svg>
+        <svg id="bossArena" class="boss-arena" viewBox="0 0 1000 460" role="img"
+          aria-label="Volcano boss arena. Use W, A, S, and D to move, and Q or Space to swing a 1-damage hammer. Everyone has 10 health.">
+          <g id="bossProjectiles"></g>
+          <g id="bossDot" class="boss-dot" transform="translate(820 230)">
+            <circle r="19" fill="#681b30" stroke="#291729" stroke-width="5"/>
+            <circle r="14" fill="#ed3545" stroke="#ff9b61" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGun" transform="rotate(180)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotTwo" class="boss-dot boss-dot-two" transform="translate(720 110)">
+            <circle r="18" fill="#51213d" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#c92348" stroke="#ff7869" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGunTwo" transform="rotate(135)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotThree" class="boss-dot boss-dot-three" transform="translate(260 105)">
+            <circle r="18" fill="#50223a" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#e33a4b" stroke="#ffc05e" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#fff0b0" opacity=".92"/>
+            <g id="bossGunThree" transform="rotate(35)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotFour" class="boss-dot boss-dot-four" transform="translate(280 350)">
+            <circle r="18" fill="#51213d" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#b92343" stroke="#ff9364" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGunFour" transform="rotate(-35)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotFive" class="boss-dot boss-dot-five" transform="translate(500 65)">
+            <circle r="18" fill="#50223a" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#d92c48" stroke="#ffb365" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#fff0b0" opacity=".92"/>
+            <g id="bossGunFive" transform="rotate(90)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotSix" class="boss-dot boss-dot-six" transform="translate(500 395)">
+            <circle r="18" fill="#51213d" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#bd294b" stroke="#ff8864" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGunSix" transform="rotate(-90)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotSeven" class="boss-dot boss-dot-seven" transform="translate(130 70)">
+            <circle r="18" fill="#50223a" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#d92c48" stroke="#ffb365" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#fff0b0" opacity=".92"/>
+            <g id="bossGunSeven" transform="rotate(45)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotEight" class="boss-dot boss-dot-eight" transform="translate(870 390)">
+            <circle r="18" fill="#51213d" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#bd294b" stroke="#ff8864" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGunEight" transform="rotate(-135)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="stationaryPiggyBank" transform="translate(427 100) scale(.62)" aria-label="Stationary piggy bank; shots deal 10 damage">
+            <use href="assets/target-art.svg#piggy-bank" x="0" y="0" width="240" height="240"></use>
+          </g>
+          <g id="bossPlayer" transform="translate(180 230)">
+            <g id="playerHammer" transform="rotate(0)">
+              <g id="hammerHead">
+                <path d="M7 2h23" fill="none" stroke="#795333" stroke-width="5" stroke-linecap="round"/>
+                <rect x="22" y="-9" width="16" height="14" rx="3" fill="#c7d4dc" stroke="#354250" stroke-width="3"/>
+                <path d="M25-6h10" stroke="#f4fbff" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+            <circle r="13" fill="#fff" fill-opacity=".92"/>
+            <circle r="9" fill="#17131b" stroke="#fff" stroke-width="2"/>
+            <circle cx="-2.5" cy="-3" r="2" fill="#fff"/>
+          </g>
+        </svg>
         <div class="stage-money">
           <div class="stage-health">
             <span class="stage-health-heart" aria-hidden="true">♥</span>
@@ -555,6 +705,7 @@
       <p id="message" class="game-message" aria-live="polite">Break the target before time runs out!</p>
       <button id="hitButton" class="button hit-button">🔨 HIT!</button>
       <div class="game-actions">
+        <button id="bossAttackButton" class="button secondary small">🔨 SWING HAMMER (Q) · 1 DAMAGE</button>
         <button id="gameShopButton" class="button secondary small">🛒 SHOP</button>
         <button id="gameMenuButton" class="button secondary small">MAIN MENU</button>
       </div>
@@ -578,8 +729,85 @@
     <section id="result" class="panel hidden" aria-live="polite">
       <h2 id="resultTitle"></h2>
       <p id="resultText"></p>
-      <img class="failure-scene" src="assets/time-up.svg" alt="Game over screen: an angry stick figure holds a wallet beside a dizzy stick figure and an empty desk.">
-      <img class="win-scene" src="assets/win-scene.svg" alt="The stick figure celebrates by counting a pile of money.">
+      <svg id="endingScene" class="ending-scene" viewBox="0 0 1000 460" role="img" aria-labelledby="endingSceneTitle endingSceneDescription">
+        <title id="endingSceneTitle">Level ending scene</title>
+        <desc id="endingSceneDescription">A level-specific illustration showing the player and target.</desc>
+        <defs>
+          <linearGradient id="endingShade" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".04"/>
+            <stop offset="1" stop-color="#21153f" stop-opacity=".3"/>
+          </linearGradient>
+          <linearGradient id="endingCoin" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fff19b"/>
+            <stop offset="1" stop-color="#e79a21"/>
+          </linearGradient>
+          <linearGradient id="dragonMouth" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#a42f48"/>
+            <stop offset="1" stop-color="#391b36"/>
+          </linearGradient>
+          <filter id="endingShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#20152c" flood-opacity=".28"/>
+          </filter>
+          <g id="endingStickman" fill="none" stroke="#17131b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="31" fill="#fff" stroke-width="12"/>
+            <circle cx="-10" cy="-4" r="3.5" fill="#17131b" stroke="none"/>
+            <circle cx="10" cy="-4" r="3.5" fill="#17131b" stroke="none"/>
+            <path d="M-7 12q7 6 14 0" stroke-width="3"/>
+            <path d="M0 32v83m0 37-34 51m34-51 34 51"/>
+          </g>
+        </defs>
+        <use id="endingBackdrop" href="assets/level-scenes.svg#scene-piggy-bank" x="0" y="0" width="1000" height="460"></use>
+        <path d="M0 0h1000v460H0z" fill="url(#endingShade)"/>
+        <path d="M25 25h950v410H25z" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="3"/>
+        <rect x="44" y="37" width="450" height="64" rx="17" fill="#fff" fill-opacity=".92" stroke="#e8dfcc" stroke-width="3"/>
+        <text id="endingSceneTitleText" class="ending-title" x="68" y="66">LEVEL</text>
+        <text id="endingSceneSubtitle" class="ending-subtitle" x="69" y="87">THE FINAL MOMENT</text>
+        <ellipse cx="755" cy="377" rx="157" ry="25" fill="#20152c" opacity=".22"/>
+        <g filter="url(#endingShadow)">
+          <circle cx="755" cy="252" r="132" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>
+          <use id="endingTargetArt" href="assets/target-art.svg#piggy-bank" x="640" y="137" width="230" height="230"></use>
+        </g>
+        <g class="ending-winner">
+          <use href="#endingStickman" transform="translate(356 203)"/>
+          <path d="m356 264-45 38m45-38 46 31" fill="none" stroke="#17131b" stroke-width="14" stroke-linecap="round"/>
+          <g transform="rotate(-12 302 318)">
+            <rect x="253" y="292" width="101" height="47" rx="8" fill="#8bd28e" stroke="#326e50" stroke-width="5"/>
+            <rect x="261" y="299" width="85" height="33" rx="4" fill="none" stroke="#e5ffc5" stroke-width="3"/>
+            <circle cx="303" cy="315" r="11" fill="#eaffbd" stroke="#43865a" stroke-width="3"/>
+            <text x="303" y="321" text-anchor="middle" fill="#39724e" font-size="16" font-weight="900">$</text>
+          </g>
+          <g fill="url(#endingCoin)" stroke="#98601e" stroke-width="4">
+            <ellipse cx="291" cy="386" rx="37" ry="13"/><path d="M254 373v13c0 8 17 14 37 14s37-6 37-14v-13" fill="#dc982c"/><ellipse cx="291" cy="373" rx="37" ry="13"/>
+            <ellipse cx="377" cy="393" rx="31" ry="11"/><path d="M346 382v11c0 7 14 12 31 12s31-5 31-12v-11" fill="#dc982c"/><ellipse cx="377" cy="382" rx="31" ry="11"/>
+          </g>
+          <path d="m271 157-12-19m176 27 17-17m-190 76-24 2m213 21 24-5" stroke="#ffcf4f" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="ending-loser">
+          <g transform="translate(350 226) rotate(15)">
+            <use href="#endingStickman"/>
+            <path d="M-11 13q11-12 22 0" stroke="#17131b" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path d="m350 263-38 31m38-31 34 22" fill="none" stroke="#17131b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m273 183-11-17m-7 46-20 1m188-32 13-16m6 45 20-1" stroke="#7ab6d5" stroke-width="6" stroke-linecap="round"/>
+          <path d="m292 386 14-9 12 8 13-9m35 22 14-8 12 7" fill="none" stroke="#d7a45e" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g class="ending-dragon-eat" filter="url(#endingShadow)">
+          <path d="M407 258q-15-82 40-135 52-50 150-37 98 13 145 78l49 76q-43 46-119 56l-86-34q-62 60-146 39Z" fill="#438e72" stroke="#204a4f" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M445 159q22-71 97-86 73-16 131 25l52 56q-47 35-113 26l-52-31-56 43Z" fill="#61b47d" stroke="#204a4f" stroke-width="10" stroke-linejoin="round"/>
+          <path d="m477 104 5-44 37 37m58-31 20-43 24 61m39 4 38-25 4 55" fill="#4a9d77" stroke="#204a4f" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M463 174q55 62 146 32 67-23 119 11-35 60-121 70-94 10-144-39Z" fill="url(#dragonMouth)" stroke="#204a4f" stroke-width="10" stroke-linejoin="round"/>
+          <path d="m486 194 24 21 19-23 23 19 18-21 25 15 18-17 23 8m-166 15 22 20 18-18 25 16 21-16 25 11 22-13" fill="#fff1d2" stroke="#fff1d2" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="522" cy="141" rx="17" ry="21" fill="#fff8d8" stroke="#204a4f" stroke-width="5"/>
+          <ellipse cx="523" cy="145" rx="6" ry="11" fill="#22213a"/>
+          <path d="M550 125q18-17 36 0" fill="none" stroke="#204a4f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M565 216q37 28 76 8" fill="none" stroke="#ef9a6d" stroke-width="7" stroke-linecap="round"/>
+          <g transform="translate(632 243) rotate(80)">
+            <use href="#endingStickman" transform="scale(.68)"/>
+          </g>
+          <path d="m608 282 18-14 17 10 16-13m-13 33 16-12 17 9" fill="none" stroke="#17131b" stroke-width="9" stroke-linecap="round"/>
+          <path d="m758 139 28-8m-28 27 29 1m-190-90 13-11" fill="none" stroke="#ffe59a" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
       <div class="button-grid">
         <button id="retryButton" class="button">TRY AGAIN</button>
         <button id="resultMenuButton" class="button secondary">MAIN MENU</button>
@@ -599,17 +827,18 @@
       { name: "Safe", picture: "🔐", art: "safe", scene: "scene-safe", hits: 9, duration: 30, reward: 500 },
       { name: "Big Safe", picture: "🏦", art: "big-safe", scene: "scene-big-safe", hits: 10, duration: 30, reward: 600 },
       { name: "Bank", picture: "🏛️", art: "bank", scene: "scene-bank", hits: 12, duration: 30, reward: 700 },
-      { name: "Dragon's Egg", picture: "🐉", art: "dragon-egg", scene: "scene-dragon-egg", hits: 8, duration: 10, hitCooldown: 500, reward: 800 },
-      { name: "Banana Bus", picture: "🍌🚌", displayNumber: "8.5", art: "banana-bus", scene: "scene-banana-bus", hits: 4, duration: 5, hitCooldown: 500, reward: 900 },
-      { name: "Mom's Wallet 2", picture: "👛", displayNumber: "7.1", art: "mom-wallet", scene: "scene-mom-wallet", hits: 20, duration: 20, hitCooldown: 500, reward: 1000 },
-      { name: "Gundam Base Door", picture: "🚪", displayNumber: "7.999999", art: "gundam-base-door", scene: "scene-gundam-base-door", hits: 40, duration: 60, hitCooldown: 500, reward: 1100 },
-      { name: "My Wallet", picture: "💼", art: "my-wallet", scene: "scene-my-wallet", hits: 999, duration: 1, reward: 1200 }
+      { name: "Boss Fight", picture: "🔴", displayNumber: "7.29", art: "volcano-boss", scene: "scene-boss-volcano", mode: "boss", hits: 10, duration: 180, reward: 800 },
+      { name: "Dragon's Egg", picture: "🐉", displayNumber: "8", art: "dragon-egg", scene: "scene-dragon-egg", hits: 8, duration: 10, hitCooldown: 500, reward: 900 },
+      { name: "Banana Bus", picture: "🍌🚌", displayNumber: "8.5", art: "banana-bus", scene: "scene-banana-bus", hits: 4, duration: 5, hitCooldown: 500, reward: 1000 },
+      { name: "Mom's Wallet 2", picture: "👛", displayNumber: "7.1", art: "mom-wallet", scene: "scene-mom-wallet-2", hits: 20, duration: 20, hitCooldown: 500, reward: 1100 },
+      { name: "Gundam Base Door", picture: "🚪", displayNumber: "7.999999", art: "gundam-base-door", scene: "scene-gundam-base-door", hits: 40, duration: 60, hitCooldown: 500, reward: 1200 },
+      { name: "My Wallet", picture: "💼", art: "my-wallet", scene: "scene-my-wallet", hits: 999, duration: 1, reward: 1300 }
     ];
     const tools = {
       hammer: { name: "Hammer", icon: "🔨", price: 0, cooldown: 5000 },
       pin: { name: "Pin", icon: "📌", price: 500, cooldown: 3000 },
       drill: { name: "Drill", icon: "⚙️", price: 5000, cooldown: 2000 },
-      jackhammer: { name: "Jackhammer", icon: "💥", price: 200000000000000, cooldown: 0 }
+      jackhammer: { name: "Jackhammer", icon: "💥", price: 1, cooldown: 0 }
     };
     const storageKey = "money-crusher-progress-v1";
     const $ = id => document.getElementById(id);
@@ -621,8 +850,70 @@
     let selectedTool = "hammer";
     let level = 1;
     let hits = 0;
+    const bossMaxHp = 10;
+    let playerHp = bossMaxHp;
     let time = 30;
     let timer = null;
+    let bossFrame = null;
+    let bossLastFrameTime = 0;
+    let bossSurvivalMs = 0;
+    let bossMovementKeys = new Set();
+    let bossAttackAvailableAt = 0;
+    let hammerSwingTimer = null;
+    let hammerSwinging = false;
+    const bossProjectiles = [];
+    const bossPlayer = { x: 180, y: 230, speed: 300, facingAngle: 0 };
+    const bosses = [
+      { dotId: "bossDot", gunId: "bossGun", x: 820, y: 230, targetX: 500, targetY: 230, speed: 115, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI, hp: bossMaxHp },
+      { dotId: "bossDotTwo", gunId: "bossGunTwo", x: 720, y: 110, targetX: 380, targetY: 250, speed: 105, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI, hp: bossMaxHp },
+      { dotId: "bossDotThree", gunId: "bossGunThree", x: 260, y: 105, targetX: 620, targetY: 160, speed: 120, nextMoveTime: 0, nextShotTime: 0, aimAngle: 0, hp: bossMaxHp },
+      { dotId: "bossDotFour", gunId: "bossGunFour", x: 280, y: 350, targetX: 650, targetY: 300, speed: 110, nextMoveTime: 0, nextShotTime: 0, aimAngle: 0, hp: bossMaxHp },
+      { dotId: "bossDotFive", gunId: "bossGunFive", x: 500, y: 65, targetX: 750, targetY: 330, speed: 125, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI / 2, hp: bossMaxHp },
+      { dotId: "bossDotSix", gunId: "bossGunSix", x: 500, y: 395, targetX: 260, targetY: 130, speed: 118, nextMoveTime: 0, nextShotTime: 0, aimAngle: -Math.PI / 2, hp: bossMaxHp },
+      { dotId: "bossDotSeven", gunId: "bossGunSeven", x: 130, y: 70, targetX: 720, targetY: 300, speed: 112, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI / 4, hp: bossMaxHp },
+      { dotId: "bossDotEight", gunId: "bossGunEight", x: 870, y: 390, targetX: 280, targetY: 150, speed: 122, nextMoveTime: 0, nextShotTime: 0, aimAngle: -3 * Math.PI / 4, hp: bossMaxHp }
+    ];
+    const piggyBankShooter = {
+      dotId: "stationaryPiggyBank", x: 547, y: 179, targetX: 501, targetY: 174,
+      aimAngle: Math.PI, nextShotTime: 1800, muzzleOffset: 0, hp: bossMaxHp
+    };
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    function createEnemyHealthDisplay(parent, width, transform) {
+      const group = document.createElementNS(svgNamespace, "g");
+      group.setAttribute("class", "enemy-health");
+      group.setAttribute("transform", transform);
+      const background = document.createElementNS(svgNamespace, "rect");
+      background.setAttribute("x", String(-width / 2));
+      background.setAttribute("y", "0");
+      background.setAttribute("width", String(width));
+      background.setAttribute("height", "7");
+      background.setAttribute("rx", "3");
+      background.setAttribute("fill", "#291729");
+      background.setAttribute("stroke", "#fff");
+      background.setAttribute("stroke-width", "1");
+      const fill = document.createElementNS(svgNamespace, "rect");
+      fill.setAttribute("x", String(-width / 2));
+      fill.setAttribute("y", "0");
+      fill.setAttribute("width", String(width));
+      fill.setAttribute("height", "7");
+      fill.setAttribute("rx", "3");
+      fill.setAttribute("fill", "#75e08b");
+      const label = document.createElementNS(svgNamespace, "text");
+      label.setAttribute("class", "enemy-health-label");
+      label.setAttribute("x", "0");
+      label.setAttribute("y", "-3");
+      label.textContent = bossMaxHp + "/" + bossMaxHp;
+      group.append(background, fill, label);
+      parent.appendChild(group);
+      return { fill, label, width };
+    }
+
+    bosses.forEach(boss => {
+      boss.healthDisplay = createEnemyHealthDisplay($(boss.dotId), 46, "translate(0 -31)");
+    });
+    piggyBankShooter.healthDisplay = createEnemyHealthDisplay(
+      $("stationaryPiggyBank"), 120, "translate(120 8) scale(1)"
+    );
     let cooldownTimer = null;
     let impactTimer = null;
     let cooldownUntil = 0;
@@ -676,9 +967,248 @@
       renderMenuStatus();
     }
 
+    function isBossLevel() {
+      return levels[level - 1].mode === "boss";
+    }
+
+    function stopBossFight() {
+      if (bossFrame !== null) cancelAnimationFrame(bossFrame);
+      bossFrame = null;
+      bossLastFrameTime = 0;
+      bossMovementKeys.clear();
+    }
+
+    function clearBossProjectiles() {
+      bossProjectiles.forEach(projectile => projectile.element.remove());
+      bossProjectiles.length = 0;
+    }
+
+    function clearBossProjectilesFrom(shooterId) {
+      for (let index = bossProjectiles.length - 1; index >= 0; index--) {
+        if (bossProjectiles[index].shooterId === shooterId) {
+          bossProjectiles[index].element.remove();
+          bossProjectiles.splice(index, 1);
+        }
+      }
+    }
+
+    function updateEnemyHealth(enemy) {
+      enemy.healthDisplay.fill.setAttribute("width", String(enemy.healthDisplay.width * enemy.hp / bossMaxHp));
+      enemy.healthDisplay.label.textContent = enemy.hp + "/" + bossMaxHp;
+    }
+
+    function resetBossFight() {
+      stopBossFight();
+      clearBossProjectiles();
+      bossPlayer.x = 180;
+      bossPlayer.y = 230;
+      bossPlayer.facingAngle = 0;
+      bossAttackAvailableAt = 0;
+      clearTimeout(hammerSwingTimer);
+      hammerSwinging = false;
+      $("bossPlayer").classList.remove("hammer-swing");
+      $("playerHammer").setAttribute("transform", "rotate(0)");
+      playerHp = bossMaxHp;
+      bossSurvivalMs = 0;
+      const bossStarts = [
+        { x: 820, y: 230 }, { x: 720, y: 110 }, { x: 260, y: 105 },
+        { x: 280, y: 350 }, { x: 500, y: 65 }, { x: 500, y: 395 },
+        { x: 130, y: 70 }, { x: 870, y: 390 }
+      ];
+      bosses.forEach((boss, index) => {
+        boss.x = bossStarts[index].x;
+        boss.y = bossStarts[index].y;
+        boss.hp = bossMaxHp;
+        boss.healthDisplay.fill.setAttribute("width", String(boss.healthDisplay.width));
+        boss.healthDisplay.label.textContent = bossMaxHp + "/" + bossMaxHp;
+        $(boss.dotId).style.display = "";
+        boss.targetX = 500 - index * 120;
+        boss.targetY = 230 + index * 55;
+        boss.nextMoveTime = 0;
+        boss.nextShotTime = index * 350;
+        boss.aimAngle = Math.PI;
+        $(boss.dotId).setAttribute("transform", "translate(" + boss.x + " " + boss.y + ")");
+      });
+      piggyBankShooter.hp = bossMaxHp;
+      piggyBankShooter.healthDisplay.fill.setAttribute("width", String(piggyBankShooter.healthDisplay.width));
+      piggyBankShooter.healthDisplay.label.textContent = bossMaxHp + "/" + bossMaxHp;
+      $(piggyBankShooter.dotId).style.display = "";
+      piggyBankShooter.aimAngle = Math.PI;
+      piggyBankShooter.nextShotTime = 1800;
+      $("bossPlayer").setAttribute("transform", "translate(" + bossPlayer.x + " " + bossPlayer.y + ")");
+    }
+
+    function shootBossProjectile(boss, now, damage = 1, cooldown = 700 + Math.random() * 800) {
+      boss.aimAngle = Math.atan2(bossPlayer.y - boss.y, bossPlayer.x - boss.x)
+        + (Math.random() - .5) * .55;
+      const element = document.createElementNS(svgNamespace, "g");
+      element.classList.add("boss-projectile");
+      if (damage > 1) element.classList.add("piggy-bank-projectile");
+      element.setAttribute("data-shooter", boss.dotId);
+      element.setAttribute("data-damage", String(damage));
+      const trail = document.createElementNS(svgNamespace, "path");
+      trail.setAttribute("d", damage > 1 ? "M-30 0H0" : "M-22 0H0");
+      trail.setAttribute("stroke", "#ff8b44");
+      trail.setAttribute("stroke-width", damage > 1 ? "9" : "5");
+      trail.setAttribute("stroke-linecap", "round");
+      trail.setAttribute("opacity", ".85");
+      const core = document.createElementNS(svgNamespace, "circle");
+      core.setAttribute("r", damage > 1 ? "9" : "5");
+      core.setAttribute("fill", damage > 1 ? "#fff16b" : "#fff1a1");
+      core.setAttribute("stroke", damage > 1 ? "#e16b22" : "#d9363e");
+      core.setAttribute("stroke-width", "2");
+      element.append(trail, core);
+      $("bossProjectiles").appendChild(element);
+      const speed = 250;
+      const muzzleOffset = boss.muzzleOffset ?? 28;
+      const projectile = {
+        shooterId: boss.dotId,
+        damage,
+        x: boss.x + Math.cos(boss.aimAngle) * muzzleOffset,
+        y: boss.y + Math.sin(boss.aimAngle) * muzzleOffset,
+        vx: Math.cos(boss.aimAngle) * speed,
+        vy: Math.sin(boss.aimAngle) * speed,
+        element
+      };
+      bossProjectiles.push(projectile);
+      boss.nextShotTime = now + cooldown;
+    }
+
+    function attackBoss() {
+      if (finished || !isBossLevel() || $("game").classList.contains("hidden")) return;
+      const now = Date.now();
+      if (now < bossAttackAvailableAt) return;
+      bossAttackAvailableAt = now + 420;
+
+      const targets = bosses.filter(boss => boss.hp > 0)
+        .map(boss => ({ enemy: boss, x: boss.x, y: boss.y }));
+      if (piggyBankShooter.hp > 0) {
+        targets.push({
+          enemy: piggyBankShooter,
+          x: piggyBankShooter.targetX,
+          y: piggyBankShooter.targetY
+        });
+      }
+      const target = targets
+        .map(candidate => ({
+          ...candidate,
+          distance: Math.hypot(candidate.x - bossPlayer.x, candidate.y - bossPlayer.y)
+        }))
+        .filter(candidate => candidate.distance <= 68)
+        .sort((a, b) => a.distance - b.distance)[0];
+
+      if (target) bossPlayer.facingAngle = Math.atan2(target.y - bossPlayer.y, target.x - bossPlayer.x);
+      hammerSwinging = true;
+      $("playerHammer").setAttribute("transform", "rotate(" + (bossPlayer.facingAngle * 180 / Math.PI) + ")");
+      $("bossPlayer").classList.remove("hammer-swing");
+      void $("battleStage").offsetWidth;
+      $("bossPlayer").classList.add("hammer-swing");
+      clearTimeout(hammerSwingTimer);
+      hammerSwingTimer = setTimeout(() => {
+        hammerSwinging = false;
+        $("bossPlayer").classList.remove("hammer-swing");
+        $("playerHammer").setAttribute("transform", "rotate(" + (bossPlayer.facingAngle * 180 / Math.PI) + ")");
+      }, 260);
+
+      if (!target) {
+        $("message").textContent = "Move close to an enemy to hit it with your hammer.";
+        return;
+      }
+
+      const enemy = target.enemy;
+      enemy.hp = Math.max(0, enemy.hp - 1);
+      updateEnemyHealth(enemy);
+      if (enemy.hp === 0) {
+        $(enemy.dotId).style.display = "none";
+        clearBossProjectilesFrom(enemy.dotId);
+        $("message").textContent = (enemy === piggyBankShooter ? "Piggy bank" : "Boss")
+          + " defeated with your hammer!";
+      } else {
+        $("message").textContent = (enemy === piggyBankShooter ? "Piggy bank" : "Boss")
+          + " hit for 1 damage · " + enemy.hp + "/" + bossMaxHp + " HP left.";
+      }
+    }
+
+    function animateBoss(now) {
+      if (finished || !isBossLevel() || $("game").classList.contains("hidden")) {
+        bossFrame = null;
+        return;
+      }
+      const delta = bossLastFrameTime ? Math.min((now - bossLastFrameTime) / 1000, .05) : 0;
+      bossLastFrameTime = now;
+      bossSurvivalMs += delta * 1000;
+      let moveX = Number(bossMovementKeys.has("d")) - Number(bossMovementKeys.has("a"));
+      let moveY = Number(bossMovementKeys.has("s")) - Number(bossMovementKeys.has("w"));
+      if (moveX && moveY) {
+        moveX *= Math.SQRT1_2;
+        moveY *= Math.SQRT1_2;
+      }
+      if (moveX || moveY) bossPlayer.facingAngle = Math.atan2(moveY, moveX);
+      bossPlayer.x = Math.max(20, Math.min(980, bossPlayer.x + moveX * bossPlayer.speed * delta));
+      bossPlayer.y = Math.max(24, Math.min(436, bossPlayer.y + moveY * bossPlayer.speed * delta));
+      $("bossPlayer").setAttribute("transform", "translate(" + bossPlayer.x + " " + bossPlayer.y + ")");
+      if (!hammerSwinging) {
+        $("playerHammer").setAttribute("transform", "rotate(" + (bossPlayer.facingAngle * 180 / Math.PI) + ")");
+      }
+
+      bosses.forEach(boss => {
+        if (boss.hp <= 0) return;
+        if (now >= boss.nextMoveTime
+          || Math.hypot(boss.targetX - boss.x, boss.targetY - boss.y) < 14) {
+          boss.targetX = 120 + Math.random() * 760;
+          boss.targetY = 55 + Math.random() * 350;
+          boss.nextMoveTime = now + 700 + Math.random() * 1200;
+        }
+        const distance = Math.hypot(boss.targetX - boss.x, boss.targetY - boss.y);
+        if (distance > 0) {
+          const travel = Math.min(distance, boss.speed * delta);
+          boss.x += (boss.targetX - boss.x) / distance * travel;
+          boss.y += (boss.targetY - boss.y) / distance * travel;
+        }
+        $(boss.dotId).setAttribute("transform", "translate(" + boss.x + " " + boss.y + ")");
+        if (now >= boss.nextShotTime) shootBossProjectile(boss, now);
+        $(boss.gunId).setAttribute("transform", "rotate(" + (boss.aimAngle * 180 / Math.PI) + ")");
+      });
+      if (piggyBankShooter.hp > 0 && now >= piggyBankShooter.nextShotTime) {
+        shootBossProjectile(piggyBankShooter, now, 10, 2500 + Math.random() * 1500);
+      }
+
+      for (let index = bossProjectiles.length - 1; index >= 0; index--) {
+        const projectile = bossProjectiles[index];
+        projectile.x += projectile.vx * delta;
+        projectile.y += projectile.vy * delta;
+        projectile.element.setAttribute("transform", "translate(" + projectile.x + " " + projectile.y
+          + ") rotate(" + (Math.atan2(projectile.vy, projectile.vx) * 180 / Math.PI) + ")");
+        if (projectile.x < -30 || projectile.x > 1030 || projectile.y < -30 || projectile.y > 490) {
+          projectile.element.remove();
+          bossProjectiles.splice(index, 1);
+        } else if (Math.hypot(projectile.x - bossPlayer.x, projectile.y - bossPlayer.y) < 17) {
+          projectile.element.remove();
+          bossProjectiles.splice(index, 1);
+          playerHp = Math.max(0, playerHp - projectile.damage);
+          $("message").textContent = projectile.shooterId === piggyBankShooter.dotId
+            ? "Piggy bank shot hit you! -10 HP."
+            : "Boss shot hit you! -1 HP. Dodge with W, A, S, and D.";
+          updateGameUI();
+          if (playerHp === 0) {
+            finish(false);
+            return;
+          }
+        }
+      }
+      bossFrame = requestAnimationFrame(animateBoss);
+    }
+
+    function startBossFight() {
+      if (!isBossLevel() || finished || bossFrame !== null) return;
+      bossLastFrameTime = 0;
+      bossFrame = requestAnimationFrame(animateBoss);
+    }
+
     function showMenu() {
       clearInterval(timer);
       timer = null;
+      stopBossFight();
       showView("menu");
       $("resumeButton").classList.toggle("hidden", !hasGameToResume);
       updateCoins(false);
@@ -694,8 +1224,8 @@
         button.disabled = levelNumber > unlocked;
         button.innerHTML = "<strong>" + item.picture + " Level " + (item.displayNumber || levelNumber) + ": "
           + item.name + "</strong><small>"
-          + (button.disabled ? "🔒 Locked" : item.hits + " hits · +" + item.reward.toLocaleString()
-            + " bonus coins · " + item.duration + " sec") + "</small>";
+          + (button.disabled ? "🔒 Locked" : (item.mode === "boss" ? "Survive · " : item.hits + " hits · ")
+            + "+" + item.reward.toLocaleString() + " bonus coins · " + item.duration + " sec") + "</small>";
         button.addEventListener("click", () => startGame(levelNumber));
         container.appendChild(button);
       });
@@ -704,6 +1234,7 @@
     function showLevels() {
       clearInterval(timer);
       timer = null;
+      stopBossFight();
       renderLevels();
       showView("levels");
     }
@@ -748,6 +1279,7 @@
     function showShop(fromGame = false) {
       clearInterval(timer);
       timer = null;
+      stopBossFight();
       shopReturnToGame = fromGame;
       $("shopMessage").textContent = "";
       renderTools();
@@ -759,7 +1291,7 @@
       timer = setInterval(() => {
         time = Math.max(0, time - 1);
         updateGameUI();
-        if (time === 0) finish(false);
+        if (time === 0) finish(isBossLevel());
       }, 1000);
     }
 
@@ -773,8 +1305,10 @@
 
     function startGame(which = level) {
       if (!Number.isInteger(which) || which < 1 || which > unlocked) return;
+      stopBossFight();
       level = which;
       hits = 0;
+      resetBossFight();
       time = levels[level - 1].duration;
       finished = false;
       hasGameToResume = true;
@@ -788,26 +1322,38 @@
       const currentLevel = levels[level - 1];
       $("levelName").textContent = "Level " + (currentLevel.displayNumber || level) + ": " + currentLevel.name;
       $("goal").textContent = levels[level - 1].hits;
-      $("message").textContent = "Break the target before time runs out!";
+      $("message").textContent = currentLevel.mode === "boss"
+        ? "WASD move · Q, SPACE, or HAMMER swings for 1 damage · survive 3 minutes!"
+        : "Break the target before time runs out!";
       showView("game");
       updateGameUI();
       startTimer();
+      if (currentLevel.mode === "boss") startBossFight();
     }
 
     function updateGameUI() {
-      const goal = levels[level - 1].hits;
-      const progress = Math.min(100, Math.floor(hits / goal * 100));
+      const bossMode = isBossLevel();
+      const goal = bossMode ? bossMaxHp : levels[level - 1].hits;
+      const progress = Math.min(100, Math.floor((bossMode ? (bossMaxHp - playerHp) : hits) / goal * 100));
+      $("game").classList.toggle("boss-mode", bossMode);
       $("battleStage").classList.toggle("nervous", time <= 25);
       $("battleStage").classList.toggle("panicked", time <= 15);
+      $("battleStage").classList.toggle("boss-mode", bossMode);
       $("warningIndicator").classList.toggle("urgent", time <= 15);
       for (const id of Object.keys(tools)) {
         $("battleStage").classList.toggle("tool-" + id, selectedTool === id);
       }
       $("time").textContent = time;
-      $("hits").textContent = hits;
+      $("goalLabel").textContent = bossMode ? "Player HP" : "Goal";
+      $("hits").textContent = bossMode ? playerHp : hits;
+      $("goal").textContent = goal;
       $("equippedTool").textContent = tools[selectedTool].name;
-      $("progressFill").style.width = (100 - progress) + "%";
-      $("progressFill").parentElement.setAttribute("aria-valuenow", String(100 - progress));
+      const healthPercent = bossMode ? playerHp / bossMaxHp * 100 : 100 - progress;
+      const healthBar = $("progressFill").parentElement;
+      $("progressFill").style.width = healthPercent + "%";
+      healthBar.setAttribute("aria-label", bossMode ? "Player health" : "Target health");
+      healthBar.setAttribute("aria-valuemax", bossMode ? String(bossMaxHp) : "100");
+      healthBar.setAttribute("aria-valuenow", bossMode ? String(playerHp) : String(100 - progress));
       $("hitButton").disabled = finished || Date.now() < cooldownUntil;
       $("hitButton").textContent = $("hitButton").disabled && !finished
         ? "⏳ " + Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 1000)) + "s"
@@ -816,7 +1362,7 @@
     }
 
     function hit() {
-      if (finished || $("game").classList.contains("hidden") || Date.now() < cooldownUntil) return;
+      if (finished || isBossLevel() || $("game").classList.contains("hidden") || Date.now() < cooldownUntil) return;
       const item = tools[selectedTool];
       const hitCooldown = levels[level - 1].hitCooldown ?? item.cooldown;
       cooldownUntil = Date.now() + hitCooldown;
@@ -853,7 +1399,20 @@
       finished = true;
       clearInterval(timer);
       timer = null;
+      stopBossFight();
       hasGameToResume = false;
+      const currentLevel = levels[level - 1];
+      $("endingBackdrop").setAttribute("href", "assets/level-scenes.svg#" + currentLevel.scene);
+      $("endingTargetArt").setAttribute("href", "assets/target-art.svg#" + currentLevel.art);
+      $("endingScene").classList.toggle("won", won);
+      $("endingScene").classList.toggle("failed", !won);
+      $("endingScene").classList.toggle("dragon-loss", !won && currentLevel.art === "dragon-egg");
+      $("endingSceneTitleText").textContent = "LEVEL " + (currentLevel.displayNumber || level) + ": " + currentLevel.name;
+      $("endingSceneSubtitle").textContent = won ? "TARGET CRUSHED · TREASURE EARNED" : "TIME'S UP · TRY AGAIN";
+      $("endingSceneTitle").textContent = (won ? "Victory" : "Time's up") + " — Level " + (currentLevel.displayNumber || level) + ": " + currentLevel.name;
+      $("endingSceneDescription").textContent = !won && currentLevel.art === "dragon-egg"
+        ? "A cartoon dragon swallows the stick figure whole after the player runs out of time at the Dragon's Egg."
+        : (won ? "The stick figure celebrates beside the level's target and counts coins." : "The stick figure looks defeated beside the level's target.");
       $("result").classList.toggle("failed", !won);
       $("result").classList.toggle("won", won);
       showView("result");
@@ -868,8 +1427,10 @@
           : " All levels are unlocked!";
         $("resultText").textContent = "You earned " + reward.toLocaleString() + " bonus coins." + unlockMessage;
       } else {
-        $("resultTitle").textContent = "⏰ TIME'S UP!";
-        $("resultText").textContent = "You landed " + hits + " of " + levels[level - 1].hits + " hits. Upgrade your tool and try again!";
+        $("resultTitle").textContent = currentLevel.mode === "boss" ? "💥 BOSS DEFEATED YOU!" : "⏰ TIME'S UP!";
+        $("resultText").textContent = currentLevel.mode === "boss"
+          ? "The boss defeated you. You survived " + Math.floor(bossSurvivalMs / 1000) + " seconds."
+          : "You landed " + hits + " of " + currentLevel.hits + " hits. Upgrade your tool and try again!";
       }
       updateCoins();
     }
@@ -881,8 +1442,10 @@
       showView("game");
       startTimer();
       updateGameUI();
+      startBossFight();
     });
     $("hitButton").addEventListener("click", hit);
+    $("bossAttackButton").addEventListener("click", attackBoss);
     $("gameShopButton").addEventListener("click", () => showShop(true));
     $("gameMenuButton").addEventListener("click", showMenu);
     $("levelsBackButton").addEventListener("click", showMenu);
@@ -891,6 +1454,7 @@
         showView("game");
         startTimer();
         updateGameUI();
+        startBossFight();
       } else {
         showMenu();
       }
@@ -898,6 +1462,19 @@
     $("retryButton").addEventListener("click", () => startGame(level));
     $("resultMenuButton").addEventListener("click", showMenu);
     document.addEventListener("keydown", event => {
+      if (!$("game").classList.contains("hidden") && isBossLevel()) {
+        const key = event.key.toLowerCase();
+        if (["w", "a", "s", "d"].includes(key)) {
+          event.preventDefault();
+          bossMovementKeys.add(key);
+          return;
+        }
+        if (key === "q" || event.code === "Space" || event.code === "Enter") {
+          event.preventDefault();
+          if (!event.repeat) attackBoss();
+          return;
+        }
+      }
       if ((event.code === "Space" || event.code === "Enter")
         && !$("game").classList.contains("hidden")
         && event.target !== $("hitButton")) {
@@ -905,6 +1482,10 @@
         hit();
       }
     });
+    document.addEventListener("keyup", event => {
+      bossMovementKeys.delete(event.key.toLowerCase());
+    });
+    window.addEventListener("blur", () => bossMovementKeys.clear());
 
     loadProgress();
     updateCoins();

@@ -145,6 +145,27 @@
     <circle cx="174" cy="196" r="3" fill="#fff0bd"/>
   </symbol>
 
+  <symbol id="volcano-boss" viewBox="0 0 240 240">
+    <defs>
+      <radialGradient id="volcano-boss-core">
+        <stop stop-color="#ffb16d"/>
+        <stop offset=".46" stop-color="#f0444d"/>
+        <stop offset="1" stop-color="#7d1939"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="120" cy="213" rx="72" ry="12" fill="#21153f" opacity=".3"/>
+    <circle cx="120" cy="118" r="81" fill="#f35a49" opacity=".12"/>
+    <circle cx="120" cy="118" r="65" fill="none" stroke="#ffb64f" stroke-width="5" stroke-dasharray="8 11"/>
+    <path d="M66 158q-19-40 1-77m106 1q20 38 1 77" fill="none" stroke="#ed7649" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <circle cx="120" cy="118" r="48" fill="#45253c" stroke="#261d35" stroke-width="9"/>
+    <circle cx="120" cy="118" r="37" fill="url(#volcano-boss-core)" stroke="#ff9d5a" stroke-width="5"/>
+    <circle cx="108" cy="108" r="8" fill="#fff0b0" opacity=".86"/>
+    <circle cx="135" cy="127" r="5" fill="#9e203c" opacity=".8"/>
+    <path d="M105 118h30m-15-15v30" stroke="#ffe8a0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="m120 48 7 12-7 12-7-12Zm69 65 12 7-12 7-12-7Zm-138 0 12 7-12 7-12-7Z" fill="#ffd46a"/>
+    <path d="M91 177h58" stroke="#8e4a42" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+
   <symbol id="gundam-base-door" viewBox="0 0 240 240">
     <ellipse cx="120" cy="216" rx="91" ry="12" fill="#21153f" opacity=".3"/>
     <path d="M37 202V81q0-24 23-24h120q23 0 23 24v121Z" fill="#344b72" stroke="#1b2b48" stroke-width="9"/>
