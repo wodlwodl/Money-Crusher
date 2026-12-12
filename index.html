@@ -20,11 +20,20 @@
       --muted: #655d69;
     }
     * { box-sizing: border-box; }
+    html {
+      height: auto;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
     body {
       min-width: 320px;
       margin: 0;
       background: #fff;
       overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto;
+      touch-action: pan-y;
     }
     button { font: inherit; }
     .app {
@@ -50,13 +59,15 @@
       letter-spacing: .04em;
     }
     .coin-pill {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
+      max-width: min(65vw, 720px);
       padding: 9px 14px;
       border: 2px solid #e8c65b;
       border-radius: 999px;
       background: #fff9e7;
       color: #785400;
       font-weight: 800;
+      overflow-wrap: anywhere;
     }
     .panel {
       display: flex;
@@ -115,6 +126,7 @@
     .level-grid { margin: 22px 0; }
     .level-button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 74px; }
     .level-button small, .tool-card small { font-size: .78rem; font-weight: 600; opacity: .85; }
+    .level-button small, #menuProgress, #resultText { overflow-wrap: anywhere; }
     .stats {
       display: flex;
       justify-content: center;
@@ -292,6 +304,8 @@
     .boss-dot { filter: drop-shadow(0 0 11px rgba(255, 49, 45, .8)); }
     .boss-projectile { filter: drop-shadow(0 0 5px rgba(255, 174, 76, .9)); }
     .piggy-bank-projectile { filter: drop-shadow(0 0 9px rgba(255, 235, 96, .95)); }
+    #bossLava { opacity: 0; transition: opacity .2s ease; }
+    #bossArena.lava-active #bossLava { opacity: 1; }
     .enemy-health-label { fill: #fff; font: 800 10px system-ui, sans-serif; paint-order: stroke; stroke: #291729; stroke-width: 2px; text-anchor: middle; }
     #hammerHead { transform-box: view-box; transform-origin: 0 0; }
     #bossPlayer.hammer-swing #hammerHead { animation: boss-hammer-swing .24s cubic-bezier(.2, .75, .3, 1); }
@@ -592,7 +606,7 @@
           </g>
         </svg>
         <svg id="bossArena" class="boss-arena" viewBox="0 0 1000 460" role="img"
-          aria-label="Volcano boss arena. Use W, A, S, and D to move, and Q or Space to swing a 1-damage hammer. Everyone has 10 health.">
+          aria-label="Volcano boss arena. Use W, A, S, and D to move, and Q or Space to swing a 10-damage hammer. Player has 25 health; enemies have 10 health. Lava rises every 10 seconds for 10 seconds and deals 30 damage.">
           <g id="bossProjectiles"></g>
           <g id="bossDot" class="boss-dot" transform="translate(820 230)">
             <circle r="19" fill="#681b30" stroke="#291729" stroke-width="5"/>
@@ -674,6 +688,26 @@
               <circle cx="36" r="5" fill="#ffce76"/>
             </g>
           </g>
+          <g id="bossDotNine" class="boss-dot boss-dot-nine" transform="translate(100 230)">
+            <circle r="18" fill="#50223a" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#d92c48" stroke="#ffb365" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#fff0b0" opacity=".92"/>
+            <g id="bossGunNine" transform="rotate(0)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
+          <g id="bossDotTen" class="boss-dot boss-dot-ten" transform="translate(900 230)">
+            <circle r="18" fill="#51213d" stroke="#291729" stroke-width="5"/>
+            <circle r="13" fill="#bd294b" stroke="#ff8864" stroke-width="3"/>
+            <circle cx="-4" cy="-5" r="4" fill="#ffd0a2" opacity=".92"/>
+            <g id="bossGunTen" transform="rotate(180)">
+              <path d="M8 0h27" stroke="#201b2b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M19 0h16" stroke="#9eafbf" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" r="5" fill="#ffce76"/>
+            </g>
+          </g>
           <g id="stationaryPiggyBank" transform="translate(427 100) scale(.62)" aria-label="Stationary piggy bank; shots deal 10 damage">
             <use href="assets/target-art.svg#piggy-bank" x="0" y="0" width="240" height="240"></use>
           </g>
@@ -688,6 +722,15 @@
             <circle r="13" fill="#fff" fill-opacity=".92"/>
             <circle r="9" fill="#17131b" stroke="#fff" stroke-width="2"/>
             <circle cx="-2.5" cy="-3" r="2" fill="#fff"/>
+          </g>
+          <g id="bossLava" transform="translate(0 230)" pointer-events="none">
+            <path d="M0 230q45-20 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0v230H0Z"
+              fill="#f04427" fill-opacity=".92" stroke="#ffb02e" stroke-width="8"/>
+            <path d="M0 260q45-18 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0"
+              fill="none" stroke="#ffe05a" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+            <path d="M0 345h1000v115H0Z" fill="#b51d35" fill-opacity=".44"/>
+            <text x="500" y="330" fill="#fff7cc" stroke="#8f1b28" stroke-width="5" paint-order="stroke"
+              text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="950">LAVA SURGE · 30 DAMAGE</text>
           </g>
         </svg>
         <div class="stage-money">
@@ -705,7 +748,7 @@
       <p id="message" class="game-message" aria-live="polite">Break the target before time runs out!</p>
       <button id="hitButton" class="button hit-button">🔨 HIT!</button>
       <div class="game-actions">
-        <button id="bossAttackButton" class="button secondary small">🔨 SWING HAMMER (Q) · 1 DAMAGE</button>
+        <button id="bossAttackButton" class="button secondary small">🔨 SWING HAMMER (Q) · 10 DAMAGE</button>
         <button id="gameShopButton" class="button secondary small">🛒 SHOP</button>
         <button id="gameMenuButton" class="button secondary small">MAIN MENU</button>
       </div>
@@ -820,43 +863,45 @@
     "use strict";
 
     const levels = [
-      { name: "Piggy Bank", picture: "🐷", art: "piggy-bank", scene: "scene-piggy-bank", hits: 5, duration: 30, reward: 100 },
-      { name: "Mom's Wallet", picture: "👛", art: "mom-wallet", scene: "scene-mom-wallet", hits: 6, duration: 30, reward: 200 },
-      { name: "Dad's Wallet", picture: "👝", art: "dad-wallet", scene: "scene-dad-wallet", hits: 7, duration: 30, reward: 300 },
-      { name: "Teacher's Desk", picture: "🗄️", art: "teacher-desk", scene: "scene-teacher-desk", hits: 8, duration: 30, reward: 400 },
-      { name: "Safe", picture: "🔐", art: "safe", scene: "scene-safe", hits: 9, duration: 30, reward: 500 },
-      { name: "Big Safe", picture: "🏦", art: "big-safe", scene: "scene-big-safe", hits: 10, duration: 30, reward: 600 },
-      { name: "Bank", picture: "🏛️", art: "bank", scene: "scene-bank", hits: 12, duration: 30, reward: 700 },
-      { name: "Boss Fight", picture: "🔴", displayNumber: "7.29", art: "volcano-boss", scene: "scene-boss-volcano", mode: "boss", hits: 10, duration: 180, reward: 800 },
-      { name: "Dragon's Egg", picture: "🐉", displayNumber: "8", art: "dragon-egg", scene: "scene-dragon-egg", hits: 8, duration: 10, hitCooldown: 500, reward: 900 },
-      { name: "Banana Bus", picture: "🍌🚌", displayNumber: "8.5", art: "banana-bus", scene: "scene-banana-bus", hits: 4, duration: 5, hitCooldown: 500, reward: 1000 },
-      { name: "Mom's Wallet 2", picture: "👛", displayNumber: "7.1", art: "mom-wallet", scene: "scene-mom-wallet-2", hits: 20, duration: 20, hitCooldown: 500, reward: 1100 },
-      { name: "Gundam Base Door", picture: "🚪", displayNumber: "7.999999", art: "gundam-base-door", scene: "scene-gundam-base-door", hits: 40, duration: 60, hitCooldown: 500, reward: 1200 },
-      { name: "My Wallet", picture: "💼", art: "my-wallet", scene: "scene-my-wallet", hits: 999, duration: 1, reward: 1300 }
+      { name: "Piggy Bank", picture: "🐷", art: "piggy-bank", scene: "scene-piggy-bank", hits: 5, duration: 30, reward: 100n },
+      { name: "Mom's Wallet", picture: "👛", art: "mom-wallet", scene: "scene-mom-wallet", hits: 6, duration: 30, reward: 200n },
+      { name: "Dad's Wallet", picture: "👝", art: "dad-wallet", scene: "scene-dad-wallet", hits: 7, duration: 30, reward: 300n },
+      { name: "Teacher's Desk", picture: "🗄️", art: "teacher-desk", scene: "scene-teacher-desk", hits: 8, duration: 30, reward: 400n },
+      { name: "Safe", picture: "🔐", art: "safe", scene: "scene-safe", hits: 9, duration: 30, reward: 500n },
+      { name: "Big Safe", picture: "🏦", art: "big-safe", scene: "scene-big-safe", hits: 10, duration: 30, reward: 600n },
+      { name: "Bank", picture: "🏛️", art: "bank", scene: "scene-bank", hits: 12, duration: 30, reward: 700n },
+      { name: "Boss Fight", picture: "🔴", displayNumber: "0.1", art: "volcano-boss", scene: "scene-boss-volcano", mode: "boss", hits: 10, duration: 180, reward: BigInt("2" + "0".repeat(197)) },
+      { name: "Dragon's Egg", picture: "🐉", displayNumber: "8", art: "dragon-egg", scene: "scene-dragon-egg", hits: 8, duration: 10, hitCooldown: 500, reward: 900n },
+      { name: "Banana Bus", picture: "🍌🚌", displayNumber: "8.5", art: "banana-bus", scene: "scene-banana-bus", hits: 4, duration: 5, hitCooldown: 500, reward: 1000n },
+      { name: "Mom's Wallet 2", picture: "👛", displayNumber: "7.1", art: "mom-wallet", scene: "scene-mom-wallet-2", hits: 20, duration: 20, hitCooldown: 500, reward: 1100n },
+      { name: "Gundam Base Door", picture: "🚪", displayNumber: "7.999999", art: "gundam-base-door", scene: "scene-gundam-base-door", hits: 40, duration: 60, hitCooldown: 500, reward: 1200n },
+      { name: "My Wallet", picture: "💼", art: "my-wallet", scene: "scene-my-wallet", hits: 999, duration: 1, reward: 1300n }
     ];
     const tools = {
-      hammer: { name: "Hammer", icon: "🔨", price: 0, cooldown: 5000 },
-      pin: { name: "Pin", icon: "📌", price: 500, cooldown: 3000 },
-      drill: { name: "Drill", icon: "⚙️", price: 5000, cooldown: 2000 },
-      jackhammer: { name: "Jackhammer", icon: "💥", price: 1, cooldown: 0 }
+      hammer: { name: "Hammer", icon: "🔨", price: 0n, cooldown: 5000 },
+      pin: { name: "Pin", icon: "📌", price: 500n, cooldown: 3000 },
+      drill: { name: "Drill", icon: "⚙️", price: 5000n, cooldown: 2000 },
+      jackhammer: { name: "Jackhammer", icon: "💥", price: 2020202020202020202020n, cooldown: 0 }
     };
     const storageKey = "money-crusher-progress-v1";
     const $ = id => document.getElementById(id);
     const views = ["menu", "game", "levels", "shop", "result"];
 
-    let coins = 0;
+    let coins = 0n;
     let unlocked = 1;
     let owned = { hammer: true, pin: false, drill: false, jackhammer: false };
     let selectedTool = "hammer";
     let level = 1;
     let hits = 0;
     const bossMaxHp = 10;
-    let playerHp = bossMaxHp;
+    const playerMaxHp = 25;
+    let playerHp = playerMaxHp;
     let time = 30;
     let timer = null;
     let bossFrame = null;
     let bossLastFrameTime = 0;
     let bossSurvivalMs = 0;
+    let lavaDamageCycle = -1;
     let bossMovementKeys = new Set();
     let bossAttackAvailableAt = 0;
     let hammerSwingTimer = null;
@@ -871,7 +916,9 @@
       { dotId: "bossDotFive", gunId: "bossGunFive", x: 500, y: 65, targetX: 750, targetY: 330, speed: 125, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI / 2, hp: bossMaxHp },
       { dotId: "bossDotSix", gunId: "bossGunSix", x: 500, y: 395, targetX: 260, targetY: 130, speed: 118, nextMoveTime: 0, nextShotTime: 0, aimAngle: -Math.PI / 2, hp: bossMaxHp },
       { dotId: "bossDotSeven", gunId: "bossGunSeven", x: 130, y: 70, targetX: 720, targetY: 300, speed: 112, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI / 4, hp: bossMaxHp },
-      { dotId: "bossDotEight", gunId: "bossGunEight", x: 870, y: 390, targetX: 280, targetY: 150, speed: 122, nextMoveTime: 0, nextShotTime: 0, aimAngle: -3 * Math.PI / 4, hp: bossMaxHp }
+      { dotId: "bossDotEight", gunId: "bossGunEight", x: 870, y: 390, targetX: 280, targetY: 150, speed: 122, nextMoveTime: 0, nextShotTime: 0, aimAngle: -3 * Math.PI / 4, hp: bossMaxHp },
+      { dotId: "bossDotNine", gunId: "bossGunNine", x: 100, y: 230, targetX: 230, targetY: 350, speed: 116, nextMoveTime: 0, nextShotTime: 0, aimAngle: 0, hp: bossMaxHp },
+      { dotId: "bossDotTen", gunId: "bossGunTen", x: 900, y: 230, targetX: 770, targetY: 110, speed: 120, nextMoveTime: 0, nextShotTime: 0, aimAngle: Math.PI, hp: bossMaxHp }
     ];
     const piggyBankShooter = {
       dotId: "stationaryPiggyBank", x: 547, y: 179, targetX: 501, targetY: 174,
@@ -931,11 +978,13 @@
         const saved = localStorage.getItem(storageKey);
         if (!saved) return;
         const data = JSON.parse(saved);
-        const valid = data && Number.isSafeInteger(data.coins) && data.coins >= 0
+        const validCoins = Number.isSafeInteger(data?.coins) && data.coins >= 0
+          || typeof data?.coins === "string" && /^\d+$/.test(data.coins);
+        const valid = data && validCoins
           && Number.isInteger(data.unlocked) && data.unlocked >= 1 && data.unlocked <= levels.length
           && data.owned && typeof data.owned === "object";
         if (!valid) throw new Error("Saved progress has an invalid format.");
-        coins = data.coins;
+        coins = BigInt(data.coins);
         unlocked = data.unlocked;
         for (const id of Object.keys(tools)) owned[id] = id === "hammer" || data.owned[id] === true;
         if (owned[data.selectedTool]) selectedTool = data.selectedTool;
@@ -947,7 +996,7 @@
 
     function saveProgress() {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ coins, unlocked, owned, selectedTool }));
+        localStorage.setItem(storageKey, JSON.stringify({ coins: coins.toString(), unlocked, owned, selectedTool }));
       } catch (error) {
         console.error("Could not save game progress.", error);
         storageWarning = "Progress could not be saved in this browser.";
@@ -1008,12 +1057,16 @@
       hammerSwinging = false;
       $("bossPlayer").classList.remove("hammer-swing");
       $("playerHammer").setAttribute("transform", "rotate(0)");
-      playerHp = bossMaxHp;
+      playerHp = playerMaxHp;
       bossSurvivalMs = 0;
+      lavaDamageCycle = -1;
+      $("bossArena").classList.remove("lava-active");
+      $("bossLava").setAttribute("transform", "translate(0 230)");
       const bossStarts = [
         { x: 820, y: 230 }, { x: 720, y: 110 }, { x: 260, y: 105 },
         { x: 280, y: 350 }, { x: 500, y: 65 }, { x: 500, y: 395 },
-        { x: 130, y: 70 }, { x: 870, y: 390 }
+        { x: 130, y: 70 }, { x: 870, y: 390 }, { x: 100, y: 230 },
+        { x: 900, y: 230 }
       ];
       bosses.forEach((boss, index) => {
         boss.x = bossStarts[index].x;
@@ -1116,7 +1169,7 @@
       }
 
       const enemy = target.enemy;
-      enemy.hp = Math.max(0, enemy.hp - 1);
+      enemy.hp = Math.max(0, enemy.hp - bossMaxHp);
       updateEnemyHealth(enemy);
       if (enemy.hp === 0) {
         $(enemy.dotId).style.display = "none";
@@ -1125,7 +1178,7 @@
           + " defeated with your hammer!";
       } else {
         $("message").textContent = (enemy === piggyBankShooter ? "Piggy bank" : "Boss")
-          + " hit for 1 damage · " + enemy.hp + "/" + bossMaxHp + " HP left.";
+          + " hit for 10 damage · " + enemy.hp + "/" + bossMaxHp + " HP left.";
       }
     }
 
@@ -1137,6 +1190,27 @@
       const delta = bossLastFrameTime ? Math.min((now - bossLastFrameTime) / 1000, .05) : 0;
       bossLastFrameTime = now;
       bossSurvivalMs += delta * 1000;
+      const lavaCycle = Math.floor(bossSurvivalMs / 10000);
+      const lavaCycleTime = bossSurvivalMs % 10000;
+      const lavaActive = lavaCycle > 0 && lavaCycleTime < 10000;
+      $("bossArena").classList.toggle("lava-active", lavaActive);
+      if (lavaActive) {
+        const lavaRise = Math.min(1, lavaCycleTime / 1000);
+        const lavaSurface = 460 - lavaRise * 230;
+        $("bossLava").setAttribute("transform", "translate(0 " + (230 * (1 - lavaRise)) + ")");
+        if (lavaDamageCycle !== lavaCycle && bossPlayer.y + 13 >= lavaSurface) {
+          lavaDamageCycle = lavaCycle;
+          playerHp = Math.max(0, playerHp - 30);
+          $("message").textContent = "The lava surge hit you for 30 damage!";
+          updateGameUI();
+          if (playerHp === 0) {
+            finish(false);
+            return;
+          }
+        }
+      } else {
+        $("bossLava").setAttribute("transform", "translate(0 230)");
+      }
       let moveX = Number(bossMovementKeys.has("d")) - Number(bossMovementKeys.has("a"));
       let moveY = Number(bossMovementKeys.has("s")) - Number(bossMovementKeys.has("w"));
       if (moveX && moveY) {
@@ -1323,7 +1397,7 @@
       $("levelName").textContent = "Level " + (currentLevel.displayNumber || level) + ": " + currentLevel.name;
       $("goal").textContent = levels[level - 1].hits;
       $("message").textContent = currentLevel.mode === "boss"
-        ? "WASD move · Q, SPACE, or HAMMER swings for 1 damage · survive 3 minutes!"
+        ? "WASD move · Q, SPACE, or HAMMER swings for 10 damage · dodge 10-second, 30-damage lava surges every 10 seconds!"
         : "Break the target before time runs out!";
       showView("game");
       updateGameUI();
@@ -1333,8 +1407,8 @@
 
     function updateGameUI() {
       const bossMode = isBossLevel();
-      const goal = bossMode ? bossMaxHp : levels[level - 1].hits;
-      const progress = Math.min(100, Math.floor((bossMode ? (bossMaxHp - playerHp) : hits) / goal * 100));
+      const goal = bossMode ? playerMaxHp : levels[level - 1].hits;
+      const progress = Math.min(100, Math.floor((bossMode ? (playerMaxHp - playerHp) : hits) / goal * 100));
       $("game").classList.toggle("boss-mode", bossMode);
       $("battleStage").classList.toggle("nervous", time <= 25);
       $("battleStage").classList.toggle("panicked", time <= 15);
@@ -1348,11 +1422,11 @@
       $("hits").textContent = bossMode ? playerHp : hits;
       $("goal").textContent = goal;
       $("equippedTool").textContent = tools[selectedTool].name;
-      const healthPercent = bossMode ? playerHp / bossMaxHp * 100 : 100 - progress;
+      const healthPercent = bossMode ? playerHp / playerMaxHp * 100 : 100 - progress;
       const healthBar = $("progressFill").parentElement;
       $("progressFill").style.width = healthPercent + "%";
       healthBar.setAttribute("aria-label", bossMode ? "Player health" : "Target health");
-      healthBar.setAttribute("aria-valuemax", bossMode ? String(bossMaxHp) : "100");
+      healthBar.setAttribute("aria-valuemax", bossMode ? String(playerMaxHp) : "100");
       healthBar.setAttribute("aria-valuenow", bossMode ? String(playerHp) : String(100 - progress));
       $("hitButton").disabled = finished || Date.now() < cooldownUntil;
       $("hitButton").textContent = $("hitButton").disabled && !finished
@@ -1367,7 +1441,7 @@
       const hitCooldown = levels[level - 1].hitCooldown ?? item.cooldown;
       cooldownUntil = Date.now() + hitCooldown;
       hits++;
-      coins += 10;
+      coins += 10n;
       const stage = $("battleStage");
       stage.classList.remove("hit");
       $("target").classList.remove("cracked");
